@@ -102,26 +102,26 @@ Overlays are more resilient to upstream changes than source patches.
 Latest test results from devenv's comprehensive test suite:
 
 <!-- TEST_RESULTS_START -->
-**Nixpkgs revision**: [`93a9ed0`](https://github.com/NixOS/nixpkgs/commit/93a9ed0a866099a230ed5146a5bb7d16fd5c9b14)
+**Nixpkgs revision**: [`9166c1c`](https://github.com/NixOS/nixpkgs/commit/9166c1c574e359658c018c4a8a852ded7e553a18)
 
-**Test run**: [View detailed results](https://github.com/cachix/devenv-nixpkgs/actions/runs/45144836139)
+**Test run**: [View detailed results](https://github.com/cachix/devenv-nixpkgs/actions/runs/47940549992)
 
-**Last updated**: 2026-11-23 15:19:52 UTC
+**Last updated**: 2026-12-08 13:43:31 UTC
 
 ### Platform Results
 
 | Platform | Tests Failed/Total | Success Rate |
 |----------|-------------------|--------------|
-| aarch64-linux | 3/70 | 95.7% |
-| x86_64-linux | 4/71 | 94.3% |
-| aarch64-darwin | 6/66 | 90.9% |
+| aarch64-linux | 2/70 | 97.1% |
+| x86_64-linux | 2/71 | 97.1% |
+| aarch64-darwin | 3/66 | 95.4% |
 
 ### Summary
 
-- **Total test jobs**: 208
-- **Successful**: 194 ✅
-- **Failed**: 13 ❌
-- **Success rate**: 93%
+- **Total test jobs**: 207
+- **Successful**: 200 ✅
+- **Failed**: 7 ❌
+- **Success rate**: 96%
 
 <!-- TEST_RESULTS_END -->
 
