@@ -4,28 +4,36 @@ Darwin build sandboxes share /tmp. The default memory_root_dir fixture
 uses /tmp/service-locks, whose port and display files can belong to another
 Nix build user. This fails pytest-services and its CherryPy/Poetry dependents.
 
-Override the fixture only in the package's own tests, using pytest's private
-temporary directory. Keep the port and display allocation tests enabled.
+Override the fixture only in the package's own tests, with a private
+directory from mkdtemp under /tmp. Do not use the build directory: the
+memcached test creates its Unix socket below this directory, and the
+resulting path exceeds the 104-byte macOS limit for socket paths.
+Keep the port, display and memcached tests enabled.
 Applied only on Darwin; Linux derivations retain their cached store paths.
 
 Local fix; no upstream issue filed.
 
 --- a/pkgs/development/python-modules/pytest-services/default.nix
 +++ b/pkgs/development/python-modules/pytest-services/default.nix
-@@ -52,6 +52,16 @@
+@@ -52,6 +52,21 @@
  
    pythonImportsCheck = [ "pytest_services" ];
  
 +  preCheck = ''
-+    # Darwin sandboxes share /tmp with other Nix build users.
++    # Darwin sandboxes share /tmp with other Nix build users, so use a private
++    # directory. Keep it short: memcached's Unix socket is created below it,
++    # and macOS limits socket paths to 104 bytes.
 +    cat >> tests/conftest.py <<'PY'
 +
 +    @pytest.fixture(scope="session")
-+    def memory_root_dir(tmp_path_factory):
-+        return str(tmp_path_factory.mktemp("pytest-services"))
++    def memory_root_dir():
++        import shutil, tempfile
++        path = tempfile.mkdtemp(prefix="ps-", dir="/tmp")
++        yield path
++        shutil.rmtree(path, ignore_errors=True)
 +    PY
 +  '';
 +
    disabledTests = [
      # Tests require binaries and additional parts
-     "test_memcached"
+     "test_mysql"
