@@ -32,12 +32,8 @@ in
   # Patches from nixpkgs PRs or unreleased fixes
   upstream = [
     # Targeted CA-store fixes; keep the interpreter/compiler package paths.
-    # https://github.com/NixOS/nixpkgs/pull/576514
-    ./grpcio-system-ca.patch
     # https://github.com/NixOS/nixpkgs/pull/577080
     ./httplib2-system-ca.patch
-    # https://github.com/NixOS/nixpkgs/pull/576575
-    ./gradle-system-ca.patch
   ];
 
   # Local patches not yet submitted upstream
@@ -52,8 +48,6 @@ in
     ./php-session-upload-progress.patch
     # Wrap the cached Deno runtime instead of rebuilding Rust/V8.
     ./deno-system-ca.patch
-    # https://github.com/NixOS/nixpkgs/issues/577303
-    ./gitpython-3.2.1.patch
     # https://github.com/NixOS/nixpkgs/issues/577795
     ./pylint-cache-security.patch
   ]
