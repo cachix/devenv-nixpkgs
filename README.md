@@ -102,11 +102,11 @@ Overlays are more resilient to upstream changes than source patches.
 Latest test results from devenv's comprehensive test suite:
 
 <!-- TEST_RESULTS_START -->
-**Nixpkgs revision**: [`9166c1c`](https://github.com/NixOS/nixpkgs/commit/9166c1c574e359658c018c4a8a852ded7e553a18)
+**Nixpkgs revision**: [`5845f98`](https://github.com/NixOS/nixpkgs/commit/5845f98838c97f955775009bea141c8e442b692c)
 
-**Test run**: [View detailed results](https://github.com/cachix/devenv-nixpkgs/actions/runs/47940549992)
+**Test run**: [View detailed results](https://github.com/cachix/devenv-nixpkgs/actions/runs/49251944602)
 
-**Last updated**: 2026-12-08 13:43:31 UTC
+**Last updated**: 2026-12-14 10:44:46 UTC
 
 ### Platform Results
 
@@ -114,14 +114,14 @@ Latest test results from devenv's comprehensive test suite:
 |----------|-------------------|--------------|
 | aarch64-linux | 2/70 | 97.1% |
 | x86_64-linux | 2/71 | 97.1% |
-| aarch64-darwin | 3/66 | 95.4% |
+| aarch64-darwin | 8/66 | 87.8% |
 
 ### Summary
 
-- **Total test jobs**: 207
-- **Successful**: 200 ✅
-- **Failed**: 7 ❌
-- **Success rate**: 96%
+- **Total test jobs**: 208
+- **Successful**: 196 ✅
+- **Failed**: 12 ❌
+- **Success rate**: 94%
 
 <!-- TEST_RESULTS_END -->
 
