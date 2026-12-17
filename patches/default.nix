@@ -26,6 +26,9 @@
 
 let
   inherit (stdenv.hostPlatform) isDarwin;
+  security = [
+    ./proftpd-1.3.9g.patch
+  ];
 in
 
 {
@@ -51,6 +54,7 @@ in
     # https://github.com/NixOS/nixpkgs/issues/577795
     ./pylint-cache-security.patch
   ]
+  ++ security
   ++ lib.optionals isDarwin [
     # Avoid port 8000 collisions in CherryPy logging tests on macOS builders.
     ./cherrypy-test-port.patch
