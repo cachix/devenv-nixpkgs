@@ -25,6 +25,9 @@
 }:
 
 let
+  security = [
+    ./sngrep-1.10.1.patch
+  ];
   inherit (stdenv.hostPlatform) isDarwin;
 in
 
@@ -43,7 +46,7 @@ in
   # - What it fixes
   # - Why it's needed for devenv
   # - Link to upstream issue (if any)
-  local = [
+  local = security ++ [
     # PHP's follow-up mitigation, without rebuilding interpreters/extensions.
     ./php-session-upload-progress.patch
     # Wrap the cached Deno runtime instead of rebuilding Rust/V8.
