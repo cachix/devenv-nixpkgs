@@ -26,6 +26,7 @@
 
 let
   security = [
+    ./limesurvey-CVE-2026-141590.patch
     ./sngrep-1.10.1.patch
   ];
   inherit (stdenv.hostPlatform) isDarwin;
