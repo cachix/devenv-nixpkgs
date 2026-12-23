@@ -1,0 +1,25 @@
+sngrep: 1.9.0 -> 1.10.1
+
+CVE-2026-121943 https://github.com/irontec/sngrep/commit/d49c96c99bfff47b41c547113cb3a39dfb9b8717
+CVE-2026-121944 https://github.com/irontec/sngrep/commit/07a063c37c17d7b051300935cde5952345975135
+Source commit: c1a183ff555636358a827e2cec3595ad10eabe31
+Remove when the refreshed pin retains protection without this patch and passes tests.
+
+--- a/pkgs/by-name/sn/sngrep/package.nix
++++ b/pkgs/by-name/sn/sngrep/package.nix
+@@ -14,13 +14,13 @@
+
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sngrep";
+-  version = "1.9.0";
++  version = "1.10.1";
+
+   src = fetchFromGitHub {
+     owner = "irontec";
+     repo = "sngrep";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-g+YHa69CJNndWqmtLSH6K0U1QOG5AQLxDPoApZXfhKE=";
++    hash = "sha256-0GEcTF/KAXWJ0C/GXsC30wJ9DZU2lSYXxqcfXf8fxd0=";
+   };
+
+   nativeBuildInputs = [
