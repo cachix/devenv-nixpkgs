@@ -26,6 +26,7 @@
 
 let
   security = [
+    ./open5gs-CVE-2026-108102.patch
     ./libyang-CVE-2026-115327.patch
     ./game-music-emu-CVE-2026-151648.patch
     ./cloud-init-CVE-2026-122155.patch
