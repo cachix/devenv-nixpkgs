@@ -26,6 +26,7 @@
 
 let
   security = [
+    ./game-music-emu-CVE-2026-151648.patch
     ./cloud-init-CVE-2026-122155.patch
   ];
   inherit (stdenv.hostPlatform) isDarwin;
