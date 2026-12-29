@@ -26,6 +26,7 @@
 
 let
   security = [
+    ./mcp-proxy-0.13.3.patch
     ./infracost-0.10.54.patch
   ];
   inherit (stdenv.hostPlatform) isDarwin;

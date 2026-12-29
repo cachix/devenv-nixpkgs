@@ -1,0 +1,76 @@
+mcp-proxy: 0.13.0 -> 0.13.3
+
+CVE-2026-144950 https://github.com/sparfenyuk/mcp-proxy/commit/954b46174051c2f8e5de5201058421ac8b1db1dc
+Source commit: 954b46174051c2f8e5de5201058421ac8b1db1dc
+The downstream pin only provides MCP 1.29.0. Scope the required SDK
+to mcp-proxy and include its declared Python dependencies.
+SDK: https://github.com/modelcontextprotocol/python-sdk/commit/8c2fa6eabacde869d75568e33b9d466b58c2f512
+Remove when the refreshed pin retains protection without this patch and passes tests.
+
+--- a/pkgs/by-name/mc/mcp-proxy/package.nix
++++ b/pkgs/by-name/mc/mcp-proxy/package.nix
+@@ -8,19 +8,27 @@
+ let
+   pythonPackages = python3Packages.overrideScope (
+     final: prev: {
+-      mcp = final.mcp_1;
++      mcp = final.mcp_1.overridePythonAttrs (_: {
++        version = "1.30.0";
++        src = fetchFromGitHub {
++          owner = "modelcontextprotocol";
++          repo = "python-sdk";
++          tag = "v1.30.0";
++          hash = "sha256-EkmTqsK+vBJcURuwFkhtNJMFgtzgw/7Cd+Fpav4P/ko=";
++        };
++      });
+     }
+   );
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "mcp-proxy";
+-  version = "0.13.0";
++  version = "0.13.3";
+
+   src = fetchFromGitHub {
+     owner = "sparfenyuk";
+     repo = "mcp-proxy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-o2qQX1GnU6sxYCxhb0absGrgTq4fYRV4rFZExm/BwvU=";
++    hash = "sha256-qOloniYy2f64iHnpJyTrhwVYWoItacpQmzwyBGE3Fbk=";
+   };
+
+   pyproject = true;
+@@ -28,8 +36,15 @@
+   build-system = [ pythonPackages.setuptools ];
+
+   dependencies = with pythonPackages; [
++    anyio
++    certifi
++    cryptography
+     httpx-auth
+     mcp
++    pydantic-settings
++    pyjwt
++    python-multipart
++    starlette
+     uvicorn
+   ];
+
+@@ -40,8 +55,17 @@
+   nativeCheckInputs = with pythonPackages; [
+     pytestCheckHook
+     pytest-asyncio
++    pytest-forked
+   ];
+
++  # The stdio test subprocess starts sys.executable without PYTHONPATH.
++  preCheck = ''
++    export __PYVENV_LAUNCHER__="${pythonPackages.python.withPackages (_: [ pythonPackages.mcp ])}/bin/python"
++  '';
++
++  # Isolate server lifecycle and logging state across transport tests.
++  pytestFlags = [ "--forked" ];
++
+   disabledTests = [
+     # AssertionError: expected call not found.
+     # Expected: mock(PromptReference(type='ref/prompt', name='name'), CompletionArgument(name='name', value='value'))
