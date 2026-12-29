@@ -26,6 +26,7 @@
 
 let
   security = [
+    ./snipe-it-CVE-2026-158275.patch
     ./kvazaar-CVE-2026-120458.patch
     ./copier-CVE-2026-145570.patch
     ./mcp-proxy-0.13.3.patch
