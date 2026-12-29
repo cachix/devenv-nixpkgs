@@ -26,6 +26,7 @@
 
 let
   security = [
+    ./copier-CVE-2026-145570.patch
     ./mcp-proxy-0.13.3.patch
     ./infracost-0.10.54.patch
   ];
