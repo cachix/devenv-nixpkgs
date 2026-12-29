@@ -1,0 +1,27 @@
+infracost: 0.10.50 -> 0.10.54
+
+CVE-2026-144570 https://github.com/infracost/infracost/commit/4af5d249015b68175543fd0b740034545be46d69
+Source commit: 05ef09940a2ac78df0893ff9a72cc927f01f6dd0
+Remove when the refreshed pin retains protection without this patch and passes tests.
+
+--- a/pkgs/by-name/in/infracost/package.nix
++++ b/pkgs/by-name/in/infracost/package.nix
+@@ -8,15 +8,15 @@
+
+ buildGoModule (finalAttrs: {
+   pname = "infracost";
+-  version = "0.10.50";
++  version = "0.10.54";
+
+   src = fetchFromGitHub {
+     owner = "infracost";
+     rev = "v${finalAttrs.version}";
+     repo = "infracost";
+-    sha256 = "sha256-6uvs3nqKiRdO0dcSFnE7mT2z0Pt3cZg794vjTZX45cI=";
++    sha256 = "sha256-PUY1onSRo7AcLAHFr9jXPhJ9/+baCURny9BFxg88I4M=";
+   };
+-  vendorHash = "sha256-cLj/m0jdfObgzt0um/AFrlIr3g41l41HNX8ABexAAqE=";
++  vendorHash = "sha256-q9YwhGIqy6k93OcxR8uxGzYQKPQISsUFA3h9lJqfRQc=";
+
+   ldflags = [
+     "-s"

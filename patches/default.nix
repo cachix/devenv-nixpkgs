@@ -25,6 +25,13 @@
 }:
 
 let
+  security = [
+    ./snipe-it-CVE-2026-158275.patch
+    ./kvazaar-CVE-2026-120458.patch
+    ./copier-CVE-2026-145570.patch
+    ./mcp-proxy-0.13.3.patch
+    ./infracost-0.10.54.patch
+  ];
   inherit (stdenv.hostPlatform) isDarwin;
 in
 
@@ -43,7 +50,7 @@ in
   # - What it fixes
   # - Why it's needed for devenv
   # - Link to upstream issue (if any)
-  local = [
+  local = security ++ [
     # PHP's follow-up mitigation, without rebuilding interpreters/extensions.
     ./php-session-upload-progress.patch
     # Wrap the cached Deno runtime instead of rebuilding Rust/V8.
